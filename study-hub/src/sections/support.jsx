@@ -46,7 +46,7 @@ export function useEpisodes() {
   const [list, setList] = useState(cache);
   useEffect(() => {
     let alive = true;
-    const load = () => fetch("/api/episodes").then((r) => (r.ok ? r.json() : [])).then((d) => { if (!alive) return; cache = Array.isArray(d) ? d : []; setList(cache); }).catch(() => { if (alive) { cache = cache || []; setList(cache); } });
+    const load = () => fetch(__EPISODES_URL__).then((r) => (r.ok ? r.json() : [])).then((d) => { if (!alive) return; cache = Array.isArray(d) ? d : []; setList(cache); }).catch(() => { if (alive) { cache = cache || []; setList(cache); } });
     load(); const id = setInterval(load, 20000);
     return () => { alive = false; clearInterval(id); };
   }, []);

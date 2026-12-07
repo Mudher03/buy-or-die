@@ -26,6 +26,8 @@ function episodes() {
   };
   return {
     name: "buy-or-die-episodes",
+    // Static build (GitHub Pages): the episode list becomes a plain file next to the site.
+    generateBundle() { this.emitFile({ type: "asset", fileName: "episodes.json", source: JSON.stringify(list()) }); },
     configureServer(server) {
       server.middlewares.use("/api/episodes", (_req, res) => { res.setHeader("Content-Type", "application/json"); res.end(JSON.stringify(list())); });
       server.middlewares.use("/media", (req, res) => {
@@ -45,7 +47,16 @@ function episodes() {
   };
 }
 
+// PAGES_BASE and MEDIA_BASE are only set for the hosted build; locally the dev server serves both.
+const BASE = process.env.PAGES_BASE || "/";
+const HOSTED = !!process.env.PAGES_BASE;
+
 export default defineConfig({
+  base: BASE,
+  define: {
+    __EPISODES_URL__: JSON.stringify(HOSTED ? `${BASE}episodes.json` : "/api/episodes"),
+    __MEDIA_BASE__: JSON.stringify(process.env.MEDIA_BASE || "/media/"),
+  },
   plugins: [react(), tailwind(), episodes()],
   server: { port: 5173, proxy: { "/ollama": { target: "http://localhost:11434", changeOrigin: true, rewrite: (p) => p.replace(/^\/ollama/, ""), timeout: 180000 } } },
   test: { environment: "node", include: ["tests/**/*.test.js"] },

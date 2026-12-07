@@ -103,7 +103,7 @@ function Player({ ep, info, startAt, fromLevel }) {
     <div className="grid lg:grid-cols-[minmax(0,1fr)_300px] gap-5 items-start">
       <div className="min-w-0 space-y-3">
         <div className="rounded-[20px] overflow-hidden border-[3px] border-line bg-line shadow-[0_5px_0_var(--color-line)]">
-          <video ref={vid} key={file} src={`/media/${encodeURIComponent(file)}`} controls playsInline preload="metadata" className="block w-full aspect-video bg-line"
+          <video ref={vid} key={file} src={`${__MEDIA_BASE__}${encodeURIComponent(file)}`} controls playsInline preload="metadata" className="block w-full aspect-video bg-line"
             aria-label={`Episode ${ep}: ${meta.title}`}
             onLoadedMetadata={(e) => { setDur(e.currentTarget.duration || 0); e.currentTarget.playbackRate = rate; if (startAt) seek(startAt); }}
             onTimeUpdate={onTime} onSeeking={() => { lastT.current = null; }} onEnded={() => { if (vid.current && played.current >= vid.current.duration * 0.9) markWatched(true); }} />
