@@ -4,6 +4,8 @@ An 11-episode animated study series for a Consumer Behavior final, plus a
 game-first study website. Everything is generated from code: the animation
 (Remotion), the voices (free edge-tts), and the music and sound effects.
 
+**Play it online: https://mudher03.github.io/buy-or-die/**
+
 ## Watch the episodes
 
 The finished videos (1920x1080, about 71 minutes in total) are not stored in
