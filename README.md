@@ -6,6 +6,8 @@ game-first study website. Everything is generated from code: the animation
 
 **Play it online: https://mudher03.github.io/buy-or-die/**
 
+**Study guide (PDF, every term and model answer): https://mudher03.github.io/buy-or-die/Consumer_Behavior_Study_Guide.pdf**
+
 ## Watch the episodes
 
 The finished videos (1920x1080, about 71 minutes in total) are not stored in
