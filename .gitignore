@@ -1,0 +1,22 @@
+# dependencies and environments
+node_modules/
+.venv/
+dist/
+out/
+
+# OS and tool caches
+.DS_Store
+.impeccable/
+.claude/
+*.log
+
+# machine-specific helpers (absolute paths to one computer)
+resume/
+video/public/audio/*/_jobs.json
+video/.git-template-backup/
+
+# build review artefacts
+review/
+
+# finished videos are attached to the GitHub Release instead of the repo
+renders/*.mp4

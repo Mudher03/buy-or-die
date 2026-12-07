@@ -1,0 +1,63 @@
+import type { Episode } from "../types";
+import { c, moCrew, N, MO, RUSH, SAGE, VERA, PIX } from "./_h";
+import { LEVELS } from "../diagrams/maslow";
+
+const G = "#3DF5A0", R = "#FF4D4D";
+const ep: Episode = {
+  ep: 8, title: "Burger or Kebab?", file: "EP08_Burger_or_Kebab", accent: "#9B6CFF", pose: "think",
+  beats: [
+    { t: "quiz", q: "A brand offering a 3-year warranty is reducing…", say: "A brand offering a three-year warranty is reducing what?", opts: ["Functional risk", "Monetary risk", "Social risk", "Physical risk"], why: "Will it do the job? A guarantee or warranty is the fix." },
+    { t: "quiz", intro: "none", q: "Targeting people who only buy during sales is…", opts: ["Behavioral segmentation", "Psychographic segmentation", "Demographic segmentation", "Technographic segmentation"], why: "Behavioral = what they do: how they buy." , sayWhy: "Behavioral segmentation. Behavioral is what they do: how they buy." },
+    { t: "title" },
+    { t: "scene", bg: "room", label: "MIDNIGHT", shake: 1, cast: [...moCrew(900, "groan", "flare", "worried")], sfx: [{ n: "slam", at: 0 }],
+      props: [{ k: "big", text: "GRRRROWL", size: 150, color: "#FFB547", x: 1420, y: 480, at: 0, rot: -8 }, { k: "meter", label: "TENSION", v: 0.95, x: 420, y: 250, at: 0, color: R, frames: 80 }],
+      lines: [N("Mo has a need. And a need is a problem his brain wants solved. Now."), RUSH("FOOD. FOOD. FOOOOD.", { say: "Food. Food. Fooood!" })] },
+    { t: "term", term: "MOTIVATION", def: "The process that leads people to behave as they do.", bullets: ["A need is aroused, which creates tension.", "The consumer is then driven to reduce or remove that tension."], icons: ["NEED →", "TENSION →", "DRIVE"], react: "MO", pose: "groan" },
+    { t: "term", term: "DRIVE THEORY", def: "Biological needs create unpleasant arousal (a grumbling stomach), and we act to reduce it.", say: "Biological needs create unpleasant arousal, like a grumbling stomach, and we act to reduce it.", icons: ["😖", "➡️", "🍽️"], react: "RUSH", pose: "panic" },
+    { t: "term", term: "EXPECTANCY THEORY", def: "We're pulled by expected positive outcomes.", icons: ["🧲", "🏆", "😋"], react: "SAGE", pose: "think",
+      after: [SAGE("Drive theory pushes us away from discomfort. Expectancy theory pulls us toward a reward.")] },
+    { t: "scene", bg: "street", label: "NEED vs WANT", cast: [c("MO", 300, "think")],
+      props: [{ k: "bubble", text: "HUNGER", x: 330, y: 250, at: 0, size: 56 }, { k: "sticker", e: "🍟", text: "fast food", x: 900, y: 420, at: 1 }, { k: "sticker", e: "🥗", text: "salad", x: 1280, y: 560, at: 1, delay: 10 }, { k: "sticker", e: "🥙", text: "kebab", x: 1620, y: 420, at: 1, delay: 20 }],
+      lines: [N("One need: hunger."), N("Many wants: fast food, salad, kebab.")] },
+    { t: "confuse", items: [{ term: "NEED", def: "A basic goal.", ex: "Hunger.", icon: "😩" }, { term: "WANT", def: "A specific way to satisfy it. Shaped by personality, culture and observation.", ex: "Fast food.", icon: "🍟" }], hook: "Need = hunger. Want = fast food.", sayHook: "Need equals hunger. Want equals fast food." },
+    { t: "scene", bg: "street", label: "CALLBACK", cast: [c("RUSH", 520, "celebrate", { scale: 1.2 }), c("SAGE", 1400, "proud", { scale: 1.2, flip: true })],
+      props: [{ k: "emoji", e: "🍰", size: 170, x: 760, y: 560, at: 0, wig: true }, { k: "chip", text: "HEDONIC · pure pleasure", x: 560, y: 300, at: 0, color: "#FF4D4D", dark: true }, { k: "emoji", e: "🥣", size: 170, x: 1160, y: 580, at: 1 }, { k: "chip", text: "UTILITARIAN · functional", x: 1380, y: 300, at: 1, color: "#4DD9FF" }, { k: "banner", text: "Same need, different motive", x: 960, y: 150, at: 2, size: 54 }],
+      lines: [RUSH("Glitter cake! Hedonic! Pure pleasure!"), SAGE("Protein bowl. Utilitarian. Functional."), N("Remember utilitarian versus hedonic? Same need, different motive.")] },
+
+    { t: "scene", bg: "hq", cast: [c("VERA", 500, "point"), c("MO", 1300, "think", { flip: true })], props: [{ k: "emoji", e: "🔺", size: 260, x: 900, y: 420, at: 0 }],
+      lines: [VERA("Psychologist Abraham Maslow stacked human needs. You climb from the bottom.")] },
+    { t: "diagram", kind: "maslow", chapter: "Maslow's hierarchy", data: { mode: "build" }, tail: 1.6, sfx: [0, 1, 2, 3, 4].map((i) => ({ n: "slam", at: i })),
+      lines: LEVELS.map((l, i) => N(`Level ${i + 1}: ${l.name.toLowerCase().replace("&", "and")}. ${l.needs}. Products: ${l.prods}.`, { cap: false, pause: 0.7 })) },
+    { t: "diagram", kind: "maslow", chapter: "Maslow's 3 groupings", data: { mode: "groups" }, tail: 2.4,
+      lines: [N("Levels one and two are basic needs.", { cap: false, pause: 0.4 }), N("Levels three and four are psychological needs.", { cap: false, pause: 0.4 }), N("Level five is self-fulfillment.", { cap: false })] },
+    { t: "diagram", kind: "maslow", chapter: "Gardening example", data: { mode: "garden", n0: 1 }, tail: 1.4,
+      lines: [PIX("Fun one: gardening hits every level!"), ...LEVELS.map((l) => N(l.garden, { cap: false, pause: 0.5 }))] },
+    { t: "quiz", q: "Insurance mainly satisfies which Maslow level?", opts: ["Safety", "Esteem", "Physiological", "Belongingness"], why: "Safety: security. Insurance, alarm systems, retirement investments." },
+
+    { t: "scene", bg: "street", label: "THE THREE CONFLICTS", cast: [c("MO", 960, "think")], props: [{ k: "banner", text: "DEFINITELY ON THE EXAM", x: 960, y: 260, at: 0, size: 64 }],
+      lines: [N("Lecturer's warning: this one is definitely on the exam. Three types of motivational conflict.")] },
+    { t: "scene", bg: "street", label: "CONFLICT 1", cast: [c("MO", 960, "panic")],
+      props: [{ k: "sticker", e: "🍔", text: "BIG BITE", size: 90, x: 330, y: 420, at: 0 }, { k: "sticker", e: "🥙", text: "SULTAN", size: 90, x: 1590, y: 420, at: 0, delay: 8 },
+        { k: "arrow", dir: -1, color: G, x: 560, y: 640, at: 0, delay: 16, label: "WANT IT" }, { k: "arrow", dir: 1, color: G, x: 1360, y: 640, at: 0, delay: 22, label: "WANT IT" }],
+      lines: [MO("Big Bite burger… or Sultan kebab? They're both amazing!", { pose: "panic" })] },
+    { t: "term", term: "APPROACH-APPROACH", size: 88, def: "A choice between two desirable alternatives.", bullets: ["It links to cognitive dissonance: the tension when beliefs or behaviors conflict.", "Example: hamburger or kebab, or two great plans for the same evening."], icons: ["🍔", "✅", "✅", "🥙"], react: "VERA", pose: "point",
+      after: [VERA("The marketer's job: show why option one has more value.")] },
+    { t: "scene", bg: "street", label: "CONFLICT 2", cast: [...moCrew(620, "think", "celebrate", "cry")],
+      props: [{ k: "emoji", e: "🍦", size: 230, x: 1450, y: 480, at: 0, wig: true }, { k: "chip", text: "⌚ 312 kcal", x: 1450, y: 250, at: 0, delay: 14, color: "#FFD23F" },
+        { k: "arrow", dir: 1, color: G, x: 1060, y: 520, at: 0, delay: 10, label: "WANT IT" }, { k: "arrow", dir: -1, color: R, x: 1060, y: 720, at: 0, delay: 20, label: "AVOID IT" }],
+      lines: [RUSH("Ice cream! Lick it! Lick it!"), SAGE("The calories. We were doing so well.")] },
+    { t: "term", term: "APPROACH-AVOIDANCE", size: 88, def: "You want the goal and want to avoid it at the same time.", bullets: ["It has positive and negative sides.", "A guilt of desire occurs.", "Example: ice cream while counting calories."], icons: ["🍦", "✅", "❌"], react: "SAGE", pose: "cry" },
+    { t: "scene", bg: "street", label: "CONFLICT 3", cast: [c("MO", 960, "groan")],
+      props: [{ k: "emoji", e: "❄️", size: 120, x: 960, y: 230, at: 0, float: true }, { k: "card", title: "🛞 WINTER TIRES", items: ["Expensive", "Swap them twice a year"], color: R, w: 520, x: 340, y: 430, at: 1 }, { k: "card", title: "🛞 ALL-SEASON TIRES", items: ["Cheaper", "Less safe"], color: R, w: 520, x: 1580, y: 430, at: 2 },
+        { k: "arrow", dir: 1, color: R, x: 560, y: 720, at: 1, delay: 10, label: "AVOID" }, { k: "arrow", dir: -1, color: R, x: 1360, y: 720, at: 2, delay: 10, label: "AVOID" }],
+      lines: [N("Snow is coming, and Mo's car needs tires."), N("Option one: expensive winter tires that you have to swap twice a year."), N("Option two: cheaper all-season tires that are less safe."), MO("I hate both of these.", { pose: "groan" })] },
+    { t: "term", term: "AVOIDANCE-AVOIDANCE", size: 88, def: "A choice between two undesirable alternatives.", bullets: ["Lecturer's example: expensive winter tires you swap twice a year, versus cheaper all-season tires that are less safe."], icons: ["🛞", "❌", "❌", "🛞"], react: "MO", pose: "groan" },
+    { t: "confuse", items: [{ term: "APPROACH-APPROACH", def: "Two desirable options.", ex: "Burger or kebab.", icon: "✅✅" }, { term: "APPROACH-AVOIDANCE", def: "One goal with a good side and a bad side.", ex: "Ice cream on a diet.", icon: "✅❌" }, { term: "AVOIDANCE-AVOIDANCE", def: "Two undesirable options.", ex: "Winter tires vs less-safe tires.", icon: "❌❌" }], hook: "Two yeses. A yes-but. Two nos." },
+    { t: "quiz", q: "Wanting a luxury watch but feeling guilty about the price is…", opts: ["Approach-avoidance", "Approach-approach", "Avoidance-avoidance", "Expectancy theory"], why: "You want it and want to avoid it: a guilt of desire." },
+    { t: "quiz", q: "Choosing between two holidays you'd both love is…", opts: ["Approach-approach", "Approach-avoidance", "Avoidance-avoidance", "Drive theory"], why: "Two desirable alternatives." },
+    { t: "recap", items: ["Need, then tension, then drive.", "Drive pushes. Expectancy pulls.", { text: "Need = hunger. Want = fast food.", say: "Need equals hunger. Want equals fast food." }, "Physiological, safety, belonging, esteem, self-actualization.", "Two yeses. A yes-but. Two nos."] },
+    { t: "homework", q: "Explain the three types of motivational conflict with one consumer example each." },
+    { t: "end", next: "Brands come alive.", narr: "Next time: brands come alive." },
+  ],
+};
+export default ep;

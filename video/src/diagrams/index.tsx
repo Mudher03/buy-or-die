@@ -1,0 +1,15 @@
+import React from "react";
+import type { GBeat, GEpisode } from "../types";
+import type { Speak } from "../anim";
+import { SegTree } from "./seg";
+import { VanW, Gabor } from "./price";
+import { AakerCols, ArchGrid } from "./brand";
+import { PercFlow, MemBoxes } from "./mind";
+import { PosDims, PercMap } from "./position";
+import { Maslow } from "./maslow";
+import { RiskIntro, RiskCard } from "./risk";
+import { ListPanel } from "./list";
+import { GenTable } from "./gens";
+import { Heatmap, FaceCode, Journey, VPCanvas, Empathy } from "./tools";
+export type DP = { b: GBeat & { kind: string; data?: any }; f: number; ep: GEpisode; s: Speak };
+export const DIAGRAMS: Record<string, React.FC<DP>> = { segTree: SegTree, list: ListPanel, genTable: GenTable, heatmap: Heatmap, faceCode: FaceCode, journey: Journey, vpCanvas: VPCanvas, empathy: Empathy, riskIntro: RiskIntro, riskCard: RiskCard, maslow: Maslow, posDims: PosDims, percMap: PercMap, percFlow: PercFlow, memBoxes: MemBoxes, aaker: AakerCols, arch: ArchGrid, vanW: VanW, gabor: Gabor };

@@ -1,0 +1,14 @@
+{
+  "N":      {"name": "Narrator", "voice": "en-US-AndrewNeural",      "rate": "+4%",  "pitch": "+0Hz"},
+  "MO":     {"name": "Mo",       "voice": "en-US-BrianNeural",       "rate": "+10%", "pitch": "+6Hz"},
+  "VERA":   {"name": "Vera",     "voice": "en-US-AvaNeural",         "rate": "+6%",  "pitch": "+0Hz"},
+  "PIX":    {"name": "Pix",      "voice": "en-US-EricNeural",        "rate": "+18%", "pitch": "+10Hz"},
+  "RUSH":   {"name": "Rush",     "voice": "en-US-JennyNeural",       "rate": "+25%", "pitch": "+30Hz"},
+  "SAGE":   {"name": "Sage",     "voice": "en-US-GuyNeural",         "rate": "-12%", "pitch": "-12Hz"},
+  "GRANDPA":{"name": "Grandpa",  "voice": "en-US-ChristopherNeural", "rate": "-8%",  "pitch": "-14Hz"},
+  "MOM":    {"name": "Mom",      "voice": "en-US-MichelleNeural",    "rate": "+0%",  "pitch": "+0Hz"},
+  "COUSIN": {"name": "Cousin",   "voice": "en-US-RogerNeural",       "rate": "+8%",  "pitch": "+4Hz"},
+  "BOSS":   {"name": "Exam Boss","voice": "en-US-SteffanNeural",     "rate": "-20%", "pitch": "-40Hz"},
+  "STRIDE": {"name": "Stride",   "voice": "en-US-RogerNeural",       "rate": "+5%",  "pitch": "+14Hz"},
+  "STUDENT":{"name": "Student",  "voice": "en-US-EmmaNeural",        "rate": "+5%",  "pitch": "+0Hz"}
+}
