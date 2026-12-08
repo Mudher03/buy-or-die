@@ -137,7 +137,7 @@ export const QuizCard: React.FC<BP<Extract<GBeat, { t: "quiz" }>>> = ({ b, f, ep
   const qLine = b.lines[b.lines.length - 2];
   const qAt = qLine.start; const cStart = rev - 152;
   const prev = (b.lines.length === 3 && b.lines[0].who === "N") || (b.lines.length === 2 && (b.qIndex ?? 9) <= 2);
-  const header = ep.boss ? `BOSS ATTACK ${b.qIndex} / ${ep.quizCount}` : prev ? "PREVIOUSLY ON BUY OR DIE" : "PAUSE THE MISSION!";
+  const header = ep.boss ? `BOSS ATTACK ${b.qIndex} / ${ep.quizCount}` : prev && ep.ep !== 12 ? "PREVIOUSLY ON BUY OR DIE" : "PAUSE THE MISSION!";
   const order = b.order ?? [0, 1, 2, 3];
   const shake = done ? 0 : f >= cStart ? Math.sin(f * 1.3) * 1.2 : 0;
   const bossHp = 1 - (b.qIndex! - (done ? 0 : 1)) / ep.quizCount;

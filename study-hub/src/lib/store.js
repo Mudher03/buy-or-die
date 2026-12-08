@@ -58,7 +58,7 @@ export const mastered = (s) => !!s && s.r >= 3 && s.r / (s.r + s.w) >= 0.75;
 const init = {
   xp: 0, streak: { n: 0, last: null }, daily: {}, dailyDone: 0, bests: {}, stars: {}, steps: {}, boss: false,
   watched: {}, term: {}, missed: {}, srs: {}, tests: {}, generated: [], badges: {}, outfit: { hat: "none", hoodie: "amber", shoes: "white" },
-  mute: false, examDate: "", arena: {}, rewrites: 0, plays: 0, ollamaModel: "",
+  mute: false, examDate: "", arena: {}, rewrites: 0, plays: 0, hour: { start: null, done: {} }, ollamaModel: "",
 };
 
 export const useStore = create(persist((set, get) => ({

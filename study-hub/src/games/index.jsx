@@ -8,6 +8,7 @@ import Tactic from "./Tactic";
 import MapIt from "./MapIt";
 import Duel from "./Duel";
 import Blank from "./Blank";
+import Notebook from "./Notebook";
 import { Sprint, Survival, WhoAmI, GenGuess, Daily, MiniBoss, FinalBoss, FixRound } from "./quizGames";
 import { G, T, EPS } from "../lib/content";
 import { useStore, weakTerms } from "../lib/store";
@@ -28,7 +29,7 @@ export const GAMES = [
   { id: "survival", n: 12, name: "Survival", blurb: "Endless mixed questions until 3 hearts are gone. Chase the high score.", C: Survival, Icon: Skull, color: "#B26CFF", drill: true },
 ];
 export const GAME = Object.fromEntries(GAMES.map((g) => [g.id, g]));
-const SPECIAL = { daily: Daily, miniboss: MiniBoss, finalboss: FinalBoss };
+const SPECIAL = { daily: Daily, miniboss: MiniBoss, finalboss: FinalBoss, notebook: Notebook };
 
 // Mounts one game. `key` remount = restart. Handles campaign progress and drill chains.
 export function PlayRoute({ id, query }) {
@@ -37,12 +38,14 @@ export function PlayRoute({ id, query }) {
   const ep = query.ep ? +query.ep : null; const slot = query.slot !== undefined ? +query.slot : null;
   const drill = !!query.drill; const chain = query.chain ? query.chain.split(",").filter(Boolean) : [];
   const weak = useMemo(() => weakTerms(useStore.getState(), 14).map((t) => t.id), []);
-  const pool = drill && weak.length ? { terms: weak } : ep && id !== "miniboss" ? { eps: [ep] } : null;
+  const hour = !!query.hour; const list = (k) => (query[k] ? query[k].split(",") : null); // the Final Hour page picks sets by query
+  const asked = useMemo(() => (query.terms ? { terms: list("terms") } : null), [query.terms]); // eslint-disable-line
+  const pool = asked ? asked : drill && weak.length ? { terms: weak } : ep && id !== "miniboss" ? { eps: [ep] } : null;
   const Comp = SPECIAL[id] || GAME[id]?.C;
   if (!Comp) { go("/arcade"); return null; }
   const campaign = ep && slot !== null ? G.campaign[ep]?.[slot] : null;
-  const opts = { ...(campaign?.[1] || {}), short: !!campaign };
-  const home = id === "daily" ? "/" : ep ? `/level/${ep}` : drill ? "/drill" : id === "finalboss" ? "/campaign" : "/arcade";
+  const opts = { ...(campaign?.[1] || {}), short: !!campaign, ...(query.sets ? { sets: list("sets") } : {}), ...(query.duels ? { duels: list("duels") } : {}) };
+  const home = hour ? "/hour" : id === "daily" ? "/" : ep ? `/level/${ep}` : drill ? "/drill" : id === "finalboss" ? "/campaign" : "/arcade";
   const nextHref = chain.length ? `/play/${chain[0]}?drill=1${chain.length > 1 ? `&chain=${chain.slice(1).join(",")}` : ""}` : null;
   // every end screen with misses offers another round of just those, until a round ends with none
   const offerFix = (r, round) => { const terms = (r.misses || []).filter((t) => T[t]); if (terms.length) { r.fixLabel = `Round ${round}: the ${terms.length} you missed`; r.onFix = () => setFix({ terms, round, k: Date.now() }); } };
@@ -52,9 +55,9 @@ export function PlayRoute({ id, query }) {
     if (campaign && (r.kind === "win" || r.acc >= 0.6)) st.setStep(ep, "g" + slot);
     if (id === "miniboss" && r.stars) st.setStars(ep, r.stars);
     offerFix(r, 2);
-    finished.current = true; if (nextHref) r.backLabel = `Next: ${GAME[chain[0]].name}`; else if (ep) r.backLabel = "Back to the level";
+    finished.current = true; if (nextHref) r.backLabel = `Next: ${GAME[chain[0]].name}`; else if (ep) r.backLabel = "Back to the level"; else if (hour) r.backLabel = "Back to the Final Hour";
   };
   if (fix) return <FixRound key={fix.k} terms={fix.terms} round={fix.round} onQuit={leave} restart={() => setFix({ ...fix, k: Date.now() })}
-    onDone={(r) => { r.backLabel = nextHref ? `Next: ${GAME[chain[0]].name}` : ep ? "Back to the level" : "Back"; r.inFix = true; if (r.misses?.length) { offerFix(r, fix.round + 1); r.headline = `${r.misses.length} TO GO`; } else if (r.kind === "win") { r.headline = "ALL FIXED!"; r.cleared = true; } }} />;
+    onDone={(r) => { r.backLabel = nextHref ? `Next: ${GAME[chain[0]].name}` : ep ? "Back to the level" : hour ? "Back to the Final Hour" : "Back"; r.inFix = true; if (r.misses?.length) { offerFix(r, fix.round + 1); r.headline = `${r.misses.length} TO GO`; } else if (r.kind === "win") { r.headline = "ALL FIXED!"; r.cleared = true; } }} />;
   return <Comp key={run + id + (query.chain || "")} pool={pool} ep={ep} opts={opts} onDone={onDone} onQuit={() => go(finished.current && nextHref ? nextHref : home)} restart={() => { finished.current = false; setRun((n) => n + 1); }} />;
 }

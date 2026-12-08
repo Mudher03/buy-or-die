@@ -12,6 +12,8 @@ import { sfx } from "../lib/sound";
 import { fireworks, party, reduced } from "../lib/fx";
 import { Page, Btn, Bar, Kbd, Seg } from "../ui/kit";
 import { Toon, Speech } from "../ui/Cast";
+import { FINAL_TESTS } from "../lib/hour";
+import { FinalCard } from "./Hour";
 
 const vocab = buildVocab(TERMS);
 const fmt = (s) => `${Math.floor(s / 60)}:${String(Math.max(0, s % 60)).padStart(2, "0")}`;
@@ -19,6 +21,7 @@ const CONF = [["sure", "Sure"], ["unsure", "Unsure"], ["guessing", "Guessing"]];
 
 function resolve(id, s) {
   if (/^\d+$/.test(id)) { const t = C.tests[+id - 1]; return t ? { key: t.n, name: `Test ${t.n}: ${t.name}`, minutes: t.minutes, mcq: t.mcq.map((i) => MCQ_BY_ID[i]), fr: t.fr.map((i) => FR[i]) } : null; }
+  const last = FINAL_TESTS[id]; if (last) return { key: last.id, name: last.name, minutes: last.minutes, mcq: last.mcq.map((i) => MCQ_BY_ID[i]), fr: last.fr.map((i) => FR[i]) };
   const g = s.generated.find((x) => x.id === id); return g ? { key: g.id, name: g.name, minutes: 0, mcq: g.mcq, fr: g.fr, gen: true } : null;
 }
 
@@ -49,6 +52,7 @@ export default function Tests() {
   );
   return (
     <Page wide title="Practice Tests" sub="Seven tests, each harder than the last. About 20 multiple choice and 3 to 4 written questions. No feedback until you hand it in, then a strict marker goes through every point.">
+      <div className="grid sm:grid-cols-2 gap-4 mb-4">{Object.values(FINAL_TESTS).map((t) => <FinalCard key={t.id} t={t} rec={s.tests[t.id]} />)}</div>
       <div className="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">
         {C.tests.map((t, i) => { const rec = s.tests[t.n]; return (
           <a key={t.n} href={`#/test/${t.n}`} className="press lift rise card p-5 flex flex-col" style={{ "--i": i }}>

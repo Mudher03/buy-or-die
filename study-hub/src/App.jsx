@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { House, MapTrifold, GameController, Exam, FilmSlate, Cards, BookOpenText, PresentationChart, Notepad, PencilLine, TShirt, Lightning, Fire, SpeakerHigh, SpeakerSlash, Star } from "@phosphor-icons/react";
+import { House, Hourglass, MapTrifold, GameController, Exam, FilmSlate, Cards, BookOpenText, PresentationChart, Notepad, PencilLine, TShirt, Lightning, Fire, SpeakerHigh, SpeakerSlash, Star } from "@phosphor-icons/react";
 import { useRoute, go } from "./lib/router";
 import { useStore, levelProgress, rankOf, totalStars } from "./lib/store";
 import { sfx } from "./lib/sound";
@@ -19,9 +19,10 @@ import Glossary from "./sections/Glossary";
 import Slides from "./sections/Slides";
 import Notes from "./sections/Notes";
 import Arena from "./sections/Arena";
+import Hour from "./sections/Hour";
 
 const NAV = [
-  ["/", "Home", House], ["/campaign", "Campaign", MapTrifold], ["/arcade", "Arcade", GameController], ["/tests", "Practice Tests", Exam],
+  ["/", "Home", House], ["/hour", "Final Hour", Hourglass], ["/campaign", "Campaign", MapTrifold], ["/arcade", "Arcade", GameController], ["/tests", "Practice Tests", Exam],
   ["/episodes", "Episodes", FilmSlate], ["/flashcards", "Flashcards", Cards], ["/glossary", "Glossary", BookOpenText], ["/slides", "Slides", PresentationChart],
   ["/notes", "Notes", Notepad], ["/arena", "Open-Ended Arena", PencilLine], ["/locker", "Mo's Locker", TShirt],
 ];
@@ -96,6 +97,7 @@ export default function App() {
   let page;
   switch (parts[0]) {
     case undefined: page = <Home />; break;
+    case "hour": page = <Hour />; break;
     case "campaign": page = <Campaign />; break;
     case "level": page = <Level ep={+parts[1]} />; break;
     case "arcade": page = <Arcade />; break;

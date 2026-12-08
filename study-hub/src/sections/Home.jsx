@@ -17,6 +17,11 @@ export default function Home() {
   const line = days === null ? "Set your exam date and I'll count it down." : days > 1 ? `${days} days to the exam. One level a day keeps the panic away.` : days === 1 ? "Exam tomorrow. Weak spots first, then sleep." : days === 0 ? "It's exam day. You've got this." : "The exam date has passed. Set a new one any time.";
   return (
     <div className="mx-auto max-w-[1240px] px-4 sm:px-6 py-6 pb-28 lg:pb-10">
+      <div className="card-hi p-4 mb-5 flex items-center gap-4" style={{ borderColor: "var(--color-mo)" }}>
+        <div className="grid place-items-center w-14 h-14 rounded-2xl shrink-0 bg-mo text-line"><Hourglass size={30} weight="fill" /></div>
+        <div className="flex-1 min-w-0"><h2 className="text-xl">The Final Hour</h2><p className="text-dim text-[14px]">One hour to the exam: video, review guide, games and two tests, in order.</p></div>
+        <Btn onClick={() => go("/hour")}>Start <ArrowRight size={18} weight="bold" /></Btn>
+      </div>
       <section className="grid lg:grid-cols-[1.25fr_1fr] gap-5 items-stretch">
         <div className="card p-5 sm:p-7 flex gap-4 sm:gap-6 items-end overflow-hidden">
           <button onClick={() => go("/locker")} aria-label="Open Mo's locker" className="press shrink-0 -mb-2"><Toon who="MO" pose="wave" size={230} /></button>

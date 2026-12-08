@@ -9,4 +9,5 @@ import ep08 from "./ep08.json";
 import ep09 from "./ep09.json";
 import ep10 from "./ep10.json";
 import ep11 from "./ep11.json";
-export const EPISODES: any[] = [ep01, ep02, ep03, ep04, ep05, ep06, ep07, ep08, ep09, ep10, ep11];
+import ep12 from "./ep12.json";
+export const EPISODES: any[] = [ep01, ep02, ep03, ep04, ep05, ep06, ep07, ep08, ep09, ep10, ep11, ep12];

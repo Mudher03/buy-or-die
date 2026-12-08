@@ -27,6 +27,7 @@ repository.
 | 9 | Brands Come Alive | 6:53 |
 | 10 | The Price of Sneakers | 6:23 |
 | 11 | Mo vs The Exam | 7:40 |
+| 12 | The Final Hour (one-hour review: https://mudher03.github.io/buy-or-die/#/hour) | 9:26 |
 
 ## What is in here
 
